@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "metas": {
+    "kcal": [2300, 2500],
+    "proteina": 160,
+    "proteinaRango": [145, 180],
+    "grasas": [60, 80],
+    "carbohidratos": [240, 300]
+  },
+  "plantilla": [
+    {
+      "id": "desayuno",
+      "nombre": "Desayuno",
+      "kcal": 800,
+      "proteina": 40,
+      "alimentos": [
+        "80 g de avena cocida con leche",
+        "1 fruta",
+        "1 cda de mantequilla de maní",
+        "3 huevos sancochados"
+      ]
+    },
+    {
+      "id": "almuerzo",
+      "nombre": "Almuerzo",
+      "kcal": 750,
+      "proteina": 52,
+      "proteinaTexto": "50-55 g",
+      "alimentos": [
+        "150-200 g de pollo o pescado",
+        "1,5 tazas de arroz o 2 papas",
+        "Verduras con 1 cdta de aceite",
+        "1/4 de palta"
+      ]
+    },
+    {
+      "id": "post",
+      "nombre": "Post entreno",
+      "kcal": 230,
+      "proteina": 25,
+      "alimentos": [
+        "1 scoop de proteína con agua",
+        "1 plátano"
+      ]
+    },
+    {
+      "id": "cena",
+      "nombre": "Cena",
+      "kcal": 500,
+      "proteina": 42,
+      "proteinaTexto": "40-45 g",
+      "alimentos": [
+        "150 g de pollo o 1 lata de atún con 2 huevos",
+        "Camote o 2 papas",
+        "Verduras",
+        "1 cdta de aceite"
+      ]
+    }
+  ]
+}

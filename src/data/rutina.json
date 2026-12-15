@@ -1,0 +1,669 @@
+{
+  "version": 1,
+  "equipo": {
+    "barraKg": 5,
+    "mangoKg": 0,
+    "discoKg": 5,
+    "discos": 4,
+    "nota": "Los 4 discos se reparten entre barra, mancuernas y estación de pierna."
+  },
+  "semanas": {
+    "1": {
+      "series": 2,
+      "rir": "4",
+      "nota": "Semana 1: 2 series, RIR 4. Sin peso muerto rumano, press de hombro, rueda ni soga. Sentadilla dividida estática."
+    },
+    "2": {
+      "series": 3,
+      "rir": "3",
+      "nota": "Semana 2: 3 series, RIR 3."
+    }
+  },
+  "descarga": {
+    "semanasMin": 6,
+    "semanasMax": 8,
+    "sesionesBajando": 2,
+    "factorSeries": 0.5,
+    "rir": "4",
+    "nota": "Descarga: mitad de series y RIR 4."
+  },
+  "reglaDolor": {
+    "verdeMax": 2,
+    "amarillo": 3,
+    "textoVerde": "Sigue normal.",
+    "textoAmarillo": "Baja el peso o usa la alternativa.",
+    "textoRojo": "Deja este ejercicio esta semana."
+  },
+  "progresion": {
+    "repsMaxExtendidas": 30,
+    "palancas": [
+      "Más repeticiones (hasta 25-30)",
+      "Tempo lento (bajada de 3-4 s)",
+      "Pausas de 1-2 s en la parte más difícil",
+      "Versión a una mano o una pierna",
+      "Bandas como carga extra",
+      "Repeticiones y media",
+      "Rest-pause"
+    ]
+  },
+  "bandas": {
+    "hombro": [
+      { "anim": "rotacion_externa_banda", "nombre": "Rotación externa con banda", "dosis": "12-15 por brazo" },
+      { "anim": "aperturas_banda", "nombre": "Aperturas con banda", "dosis": "15" }
+    ],
+    "rodilla": [
+      { "anim": "pasos_laterales_banda", "nombre": "Pasos laterales con banda", "dosis": "10 por lado" },
+      { "anim": "extension_terminal", "nombre": "Extensión terminal de rodilla con banda", "dosis": "15 por pierna" }
+    ],
+    "cadera": [
+      { "anim": "bisagra_banda", "nombre": "Bisagra de cadera con banda", "dosis": "10" },
+      { "anim": "balanceo_cuadrupedia", "nombre": "Balanceo en cuatro apoyos", "dosis": "8" }
+    ],
+    "core": [],
+    "pantorrilla": []
+  },
+  "calentamiento": [
+    { "anim": "marcha", "nombre": "Marcha en el sitio", "dosis": "2 min", "segundos": 120, "variantes": [{ "desdeSemana": 3, "nombre": "Marcha o soga suave" }] },
+    { "anim": "gato_camello", "nombre": "Gato-camello", "dosis": "x8" },
+    { "anim": "bird_dog", "nombre": "Bird dog", "dosis": "6 por lado, pausa 2 s" },
+    { "anim": "puente_calentamiento", "nombre": "Puente de glúteo", "dosis": "x12" },
+    { "anim": "deslizamientos_pared", "nombre": "Deslizamientos en pared", "dosis": "x10" },
+    { "anim": "sentarse_banca", "nombre": "Sentarse y pararse de la banca", "dosis": "x10" },
+    { "anim": "noventa_noventa", "nombre": "90/90 de cadera", "dosis": "5 cambios por lado" },
+    { "anim": "flexor_cadera", "nombre": "Estiramiento de flexor de cadera", "dosis": "30 s por lado", "segundos": 30, "porLado": true }
+  ],
+  "movilidadCadera": [
+    { "anim": "flexor_cadera", "nombre": "Estiramiento de flexor de cadera", "dosis": "2 x 30-45 s por lado", "segundos": 40, "porLado": true, "series": 2 },
+    { "anim": "figura4", "nombre": "Figura 4 en la banca", "dosis": "2 x 30 s por lado", "segundos": 30, "porLado": true, "series": 2 },
+    { "anim": "aductores_cuadrupedia", "nombre": "Aductores en cuatro apoyos", "dosis": "2 x 30 s", "segundos": 30, "series": 2 },
+    { "anim": "sentadilla_profunda", "nombre": "Sentadilla profunda asistida", "dosis": "2 x 30 s", "segundos": 30, "series": 2 }
+  ],
+  "ejercicios": {
+    "press_banca_manc": {
+      "nombre": "Press de banca con mancuernas",
+      "articulacion": "hombro",
+      "carga": "par",
+      "pesoInicial": 10,
+      "nuncaFallo": true,
+      "alternativa": "press_suelo_manc",
+      "indicaciones": [
+        "Escápulas juntas y hacia abajo, pies firmes en el piso.",
+        "Codos a unos 45° del cuerpo, no abiertos en cruz.",
+        "Baja controlado hasta que la mancuerna quede a la altura del pecho."
+      ]
+    },
+    "press_suelo_manc": {
+      "nombre": "Press en el suelo con mancuernas",
+      "articulacion": "hombro",
+      "carga": "par",
+      "pesoInicial": 10,
+      "esAlternativa": true,
+      "indicaciones": [
+        "Acostado en el piso, rodillas dobladas.",
+        "Baja hasta que el codo toque el piso suavemente: limita el rango del hombro.",
+        "Empuja sin despegar los hombros del piso."
+      ]
+    },
+    "remo_pecho_apoyado": {
+      "nombre": "Remo con pecho apoyado",
+      "articulacion": "hombro",
+      "carga": "par",
+      "pesoInicial": 10,
+      "alternativa": "remo_banda",
+      "indicaciones": [
+        "Pecho apoyado en el respaldo inclinado, cuello neutro.",
+        "Lleva los codos hacia atrás y aprieta las escápulas 1 s.",
+        "Baja lento sin encoger los hombros."
+      ]
+    },
+    "remo_pecho_apoyado_60": {
+      "nombre": "Remo con pecho apoyado, codos a 60°",
+      "articulacion": "hombro",
+      "carga": "par",
+      "pesoInicial": 10,
+      "alternativa": "remo_banda",
+      "indicaciones": [
+        "Pecho apoyado, codos abiertos a unos 60° del cuerpo.",
+        "Tira hacia atrás y afuera, pensando en la parte alta de la espalda.",
+        "Hombros lejos de las orejas en todo momento."
+      ]
+    },
+    "remo_banda": {
+      "nombre": "Remo con banda sentado",
+      "articulacion": "hombro",
+      "carga": "banda",
+      "esAlternativa": true,
+      "indicaciones": [
+        "Banda anclada a la altura del pecho, espalda recta.",
+        "Lleva los codos atrás y junta escápulas.",
+        "Regresa lento, sin dejar que la banda te jale."
+      ]
+    },
+    "press_inclinado": {
+      "nombre": "Press inclinado a 30° con mancuernas",
+      "articulacion": "hombro",
+      "carga": "par",
+      "pesoInicial": 10,
+      "alternativa": "press_inclinado_neutro",
+      "indicaciones": [
+        "Respaldo a 30°, no más alto.",
+        "Escápulas juntas, codos a 45°.",
+        "Sube las mancuernas en línea con la parte alta del pecho."
+      ]
+    },
+    "press_inclinado_neutro": {
+      "nombre": "Press inclinado con agarre neutro",
+      "articulacion": "hombro",
+      "carga": "par",
+      "pesoInicial": 10,
+      "esAlternativa": true,
+      "indicaciones": [
+        "Palmas mirándose entre sí: suele molestar menos al hombro.",
+        "Codos pegados al cuerpo.",
+        "Rango cómodo, sin dolor."
+      ]
+    },
+    "remo_una_mano": {
+      "nombre": "Remo a una mano",
+      "articulacion": "hombro",
+      "carga": "una",
+      "pesoInicial": 10,
+      "alternativa": "remo_banda",
+      "indicaciones": [
+        "Mano y rodilla apoyadas en la banca, espalda plana.",
+        "Lleva la mancuerna hacia la cadera, no hacia el pecho.",
+        "No gires el torso para subir más peso."
+      ]
+    },
+    "yt": {
+      "nombre": "Elevaciones Y-T boca abajo",
+      "articulacion": "hombro",
+      "carga": "corporal",
+      "alternativa": "aperturas_banda",
+      "indicaciones": [
+        "Boca abajo en el respaldo inclinado, pulgares hacia arriba.",
+        "Sube los brazos en Y y luego en T, sin encoger los hombros.",
+        "Movimiento lento; el peso es mínimo o ninguno."
+      ]
+    },
+    "aperturas_banda": {
+      "nombre": "Aperturas con banda",
+      "articulacion": "hombro",
+      "carga": "banda",
+      "esAlternativa": true,
+      "indicaciones": [
+        "Brazos estirados al frente, banda a la altura del pecho.",
+        "Abre hasta tocar el pecho con la banda, juntando escápulas.",
+        "Regresa lento."
+      ]
+    },
+    "triceps_acostado": {
+      "nombre": "Extensión de tríceps acostado",
+      "articulacion": "hombro",
+      "carga": "par",
+      "pesoInicial": 5,
+      "alternativa": "triceps_banda",
+      "indicaciones": [
+        "Acostado, brazos verticales, palmas enfrentadas.",
+        "Dobla solo los codos; los brazos no se mueven.",
+        "Baja hasta los lados de la cabeza y extiende completo."
+      ]
+    },
+    "triceps_banda": {
+      "nombre": "Extensión de tríceps con banda",
+      "articulacion": "hombro",
+      "carga": "banda",
+      "esAlternativa": true,
+      "indicaciones": [
+        "Banda anclada arriba, codos pegados al cuerpo.",
+        "Extiende los codos hasta abajo.",
+        "Sube lento sin despegar los codos."
+      ]
+    },
+    "dead_bug": {
+      "nombre": "Dead bug",
+      "articulacion": "core",
+      "carga": "corporal",
+      "alternativa": "dead_bug_piernas",
+      "indicaciones": [
+        "Espalda baja pegada al piso todo el tiempo.",
+        "Estira brazo y pierna contrarios mientras exhalas.",
+        "Si la espalda se despega, acorta el rango."
+      ]
+    },
+    "dead_bug_piernas": {
+      "nombre": "Dead bug solo piernas",
+      "articulacion": "core",
+      "carga": "corporal",
+      "esAlternativa": true,
+      "indicaciones": [
+        "Brazos quietos apuntando al techo.",
+        "Baja un talón hacia el piso y regresa.",
+        "Espalda baja siempre pegada."
+      ]
+    },
+    "goblet": {
+      "nombre": "Sentadilla goblet a la banca",
+      "articulacion": "rodilla",
+      "carga": "una",
+      "pesoInicial": 10,
+      "nuncaFallo": true,
+      "alternativa": "sentarse_banca",
+      "indicaciones": [
+        "Mancuerna pegada al pecho, codos hacia abajo.",
+        "Siéntate atrás hasta rozar la banca, sin dejarte caer.",
+        "Rodillas en la línea de los pies; sube empujando el piso."
+      ]
+    },
+    "sentarse_banca": {
+      "nombre": "Sentarse y pararse de la banca",
+      "articulacion": "rodilla",
+      "carga": "corporal",
+      "esAlternativa": true,
+      "indicaciones": [
+        "Sin peso o con peso muy ligero.",
+        "Rango cómodo; si molesta, sube la altura con un cojín.",
+        "Sube despacio."
+      ]
+    },
+    "sentadilla_dividida": {
+      "nombre": "Sentadilla dividida estática",
+      "articulacion": "rodilla",
+      "carga": "par",
+      "pesoInicial": 5,
+      "alternativa": "sentadilla_dividida_corta",
+      "indicaciones": [
+        "Pies separados como en una zancada; no se mueven.",
+        "Baja recto, la rodilla de atrás hacia el piso.",
+        "Torso alto; puedes apoyarte en la pared para equilibrio."
+      ]
+    },
+    "bulgara": {
+      "nombre": "Sentadilla búlgara",
+      "articulacion": "rodilla",
+      "carga": "par",
+      "pesoInicial": 5,
+      "alternativa": "sentadilla_dividida",
+      "indicaciones": [
+        "Empeine de atrás apoyado en la banca.",
+        "Baja recto; el peso va en la pierna de adelante.",
+        "Rodilla delantera en la línea del pie."
+      ]
+    },
+    "sentadilla_dividida_corta": {
+      "nombre": "Sentadilla dividida corta con apoyo",
+      "articulacion": "rodilla",
+      "carga": "corporal",
+      "esAlternativa": true,
+      "indicaciones": [
+        "Sujétate de la pared o de la banca.",
+        "Baja solo hasta donde no haya dolor.",
+        "Sin peso extra."
+      ]
+    },
+    "extension_cuadriceps": {
+      "nombre": "Extensión de cuádriceps",
+      "articulacion": "rodilla",
+      "carga": "pierna",
+      "pesoInicial": 10,
+      "alternativa": "extension_terminal",
+      "indicaciones": [
+        "Espalda apoyada, rodilla alineada con el eje de la máquina.",
+        "Extiende hasta arriba y aprieta 1 s.",
+        "Baja en 2-3 s."
+      ]
+    },
+    "extension_terminal": {
+      "nombre": "Extensión terminal de rodilla con banda",
+      "articulacion": "rodilla",
+      "carga": "banda",
+      "esAlternativa": true,
+      "indicaciones": [
+        "Banda detrás de la rodilla, anclada adelante.",
+        "Estira la rodilla completa apretando el muslo.",
+        "Rango corto y sin dolor."
+      ]
+    },
+    "curl_femoral": {
+      "nombre": "Curl femoral",
+      "articulacion": "rodilla",
+      "carga": "pierna",
+      "pesoInicial": 10,
+      "alternativa": "puente_talones_banca",
+      "indicaciones": [
+        "Cadera pegada a la banca.",
+        "Lleva los talones hacia los glúteos.",
+        "Baja controlado, sin rebotar."
+      ]
+    },
+    "puente_talones_banca": {
+      "nombre": "Puente con talones en la banca",
+      "articulacion": "cadera",
+      "carga": "corporal",
+      "esAlternativa": true,
+      "indicaciones": [
+        "Talones sobre la banca, rodillas un poco dobladas.",
+        "Sube la cadera apretando glúteos y femorales.",
+        "Baja lento."
+      ]
+    },
+    "talones_una": {
+      "nombre": "Elevación de talones a una pierna",
+      "articulacion": "pantorrilla",
+      "carga": "una",
+      "pesoInicial": 0,
+      "alternativa": "talones_dos",
+      "indicaciones": [
+        "Punta del pie en un escalón, sujétate para el equilibrio.",
+        "Sube lo más alto posible y pausa 1 s.",
+        "Baja hasta estirar la pantorrilla."
+      ]
+    },
+    "talones_dos": {
+      "nombre": "Elevación de talones a dos piernas",
+      "articulacion": "pantorrilla",
+      "carga": "una",
+      "pesoInicial": 0,
+      "indicaciones": [
+        "Ambos pies en el escalón.",
+        "Sube alto, pausa 1 s.",
+        "Baja lento."
+      ]
+    },
+    "plancha_lateral": {
+      "nombre": "Plancha lateral",
+      "articulacion": "core",
+      "carga": "corporal",
+      "unidad": "seg",
+      "alternativa": "plancha_lateral_rodillas",
+      "indicaciones": [
+        "Codo debajo del hombro.",
+        "Cuerpo en línea recta de la cabeza a los pies.",
+        "Cadera arriba, sin girar."
+      ]
+    },
+    "plancha_lateral_rodillas": {
+      "nombre": "Plancha lateral con rodillas apoyadas",
+      "articulacion": "core",
+      "carga": "corporal",
+      "unidad": "seg",
+      "esAlternativa": true,
+      "indicaciones": [
+        "Rodillas dobladas y apoyadas.",
+        "Línea recta de la cabeza a las rodillas.",
+        "Respira normal."
+      ]
+    },
+    "hip_thrust": {
+      "nombre": "Hip thrust con barra",
+      "articulacion": "cadera",
+      "carga": "barra",
+      "pesoInicial": 25,
+      "alternativa": "puente_gluteo",
+      "indicaciones": [
+        "Espalda alta apoyada en la banca, barra sobre la cadera (usa una toalla).",
+        "Sube hasta que el torso quede paralelo al piso, mentón al pecho.",
+        "Aprieta glúteos arriba 1 s, sin arquear la espalda baja."
+      ]
+    },
+    "puente_gluteo": {
+      "nombre": "Puente de glúteo en el suelo",
+      "articulacion": "cadera",
+      "carga": "barra",
+      "pesoInicial": 5,
+      "esAlternativa": true,
+      "indicaciones": [
+        "Acostado en el piso, pies cerca de los glúteos.",
+        "Sube la cadera apretando glúteos.",
+        "Puedes usar la barra sola o sin peso."
+      ]
+    },
+    "puente_una": {
+      "nombre": "Puente de glúteo a una pierna",
+      "articulacion": "cadera",
+      "carga": "corporal",
+      "alternativa": "puente_gluteo",
+      "indicaciones": [
+        "Una pierna doblada y la otra en el aire.",
+        "Sube la cadera sin que se incline hacia un lado.",
+        "Pausa 1 s arriba."
+      ]
+    },
+    "rdl": {
+      "nombre": "Peso muerto rumano con barra",
+      "articulacion": "cadera",
+      "carga": "barra",
+      "pesoInicial": 25,
+      "nuncaFallo": true,
+      "alternativa": "bisagra_banda",
+      "indicaciones": [
+        "Espalda neutra, rodillas un poco dobladas y fijas.",
+        "Lleva la cadera atrás; la barra baja pegada a las piernas.",
+        "Para cuando sientas el estiramiento de los femorales, no más abajo."
+      ]
+    },
+    "bisagra_banda": {
+      "nombre": "Bisagra de cadera con banda",
+      "articulacion": "cadera",
+      "carga": "banda",
+      "esAlternativa": true,
+      "indicaciones": [
+        "Banda pisada, extremos en las manos.",
+        "Cadera atrás con espalda neutra.",
+        "Sube apretando glúteos."
+      ]
+    },
+    "zancada_atras": {
+      "nombre": "Zancada hacia atrás",
+      "articulacion": "rodilla",
+      "carga": "par",
+      "pesoInicial": 0,
+      "alternativa": "sentadilla_dividida_corta",
+      "indicaciones": [
+        "Da un paso largo hacia atrás y baja recto.",
+        "El peso queda en el talón de adelante.",
+        "Empuja con la pierna de adelante para volver."
+      ]
+    },
+    "rueda": {
+      "nombre": "Rueda abdominal de rodillas",
+      "articulacion": "core",
+      "carga": "corporal",
+      "nuncaFallo": true,
+      "alternativa": "plancha_frontal",
+      "indicaciones": [
+        "Rodillas en una superficie blanda, glúteos apretados.",
+        "Rueda solo hasta donde mantengas la espalda baja sin arquear.",
+        "Regresa usando el abdomen, no la cadera."
+      ]
+    },
+    "plancha_frontal": {
+      "nombre": "Plancha frontal",
+      "articulacion": "core",
+      "carga": "corporal",
+      "unidad": "seg",
+      "alternativa": "plancha_frontal_rodillas",
+      "indicaciones": [
+        "Codos debajo de los hombros.",
+        "Glúteos y abdomen apretados, cadera en línea.",
+        "Respira normal."
+      ]
+    },
+    "plancha_frontal_rodillas": {
+      "nombre": "Plancha frontal con rodillas",
+      "articulacion": "core",
+      "carga": "corporal",
+      "unidad": "seg",
+      "esAlternativa": true,
+      "indicaciones": [
+        "Rodillas apoyadas.",
+        "Línea recta de la cabeza a las rodillas.",
+        "Abdomen firme."
+      ]
+    },
+    "flexiones": {
+      "nombre": "Flexiones",
+      "articulacion": "hombro",
+      "carga": "corporal",
+      "alternativa": "flexiones_inclinadas",
+      "indicaciones": [
+        "Manos un poco más abiertas que los hombros.",
+        "Cuerpo en línea recta, abdomen firme.",
+        "Codos a 45°, baja hasta casi tocar el piso con el pecho."
+      ]
+    },
+    "flexiones_inclinadas": {
+      "nombre": "Flexiones con manos en la banca",
+      "articulacion": "hombro",
+      "carga": "corporal",
+      "esAlternativa": true,
+      "indicaciones": [
+        "Manos en el borde de la banca: más fácil para el hombro.",
+        "Cuerpo recto.",
+        "Baja hasta tocar la banca con el pecho."
+      ]
+    },
+    "press_hombro": {
+      "nombre": "Press de hombro sentado",
+      "articulacion": "hombro",
+      "carga": "par",
+      "pesoInicial": 5,
+      "alternativa": "yt",
+      "indicaciones": [
+        "Solo si no hay dolor. Respaldo vertical, espalda apoyada.",
+        "Codos un poco adelante del cuerpo, no en cruz.",
+        "Sube sin arquear la espalda baja."
+      ]
+    },
+    "curl_predicador": {
+      "nombre": "Curl en predicador a un brazo",
+      "articulacion": "hombro",
+      "carga": "una",
+      "pesoInicial": 5,
+      "alternativa": "curl_banda",
+      "indicaciones": [
+        "Brazo apoyado completo en el predicador.",
+        "Sube sin despegar el codo.",
+        "Baja lento casi hasta estirar el brazo."
+      ]
+    },
+    "curl_banda": {
+      "nombre": "Curl con banda",
+      "articulacion": "hombro",
+      "carga": "banda",
+      "esAlternativa": true,
+      "indicaciones": [
+        "Pisa la banda, codos pegados al cuerpo.",
+        "Sube y aprieta.",
+        "Baja lento."
+      ]
+    },
+    "bird_dog": {
+      "nombre": "Bird dog",
+      "articulacion": "core",
+      "carga": "corporal",
+      "alternativa": "dead_bug_piernas",
+      "indicaciones": [
+        "En cuatro apoyos, espalda plana.",
+        "Estira brazo y pierna contrarios y pausa.",
+        "La cadera no gira ni se cae."
+      ]
+    },
+    "soga": {
+      "nombre": "Soga",
+      "articulacion": "pantorrilla",
+      "carga": "corporal",
+      "unidad": "seg",
+      "indicaciones": [
+        "Saltos bajos sobre la punta de los pies.",
+        "Muñecas giran la soga, codos cerca del cuerpo.",
+        "Si la rodilla molesta, cambia a marcha rápida."
+      ]
+    }
+  },
+  "dias": {
+    "1": {
+      "nombre": "Torso A",
+      "nota": "2 mancuernas de 10 kg.",
+      "movilidad": false,
+      "bloques": [
+        { "ejercicio": "press_banca_manc", "series": 3, "reps": [10, 20], "descanso": 120, "rir": "2" },
+        { "ejercicio": "remo_pecho_apoyado", "series": 3, "reps": [10, 15], "descanso": 90, "rir": "2" },
+        { "ejercicio": "press_inclinado", "series": 3, "reps": [10, 20], "descanso": 90, "rir": "2" },
+        { "ejercicio": "remo_una_mano", "series": 3, "reps": [10, 15], "porLado": "brazo", "descanso": 90, "rir": "1-2" },
+        { "ejercicio": "yt", "series": 2, "reps": [12, 15], "descanso": 60 },
+        { "ejercicio": "triceps_acostado", "series": 3, "reps": [12, 15], "descanso": 75, "nota": "Descanso 60-75 s.", "rir": "1" },
+        { "ejercicio": "dead_bug", "series": 3, "reps": [8, 8], "porLado": "lado", "descanso": 60 }
+      ]
+    },
+    "2": {
+      "nombre": "Pierna A",
+      "movilidad": true,
+      "bloques": [
+        { "ejercicio": "goblet", "series": 3, "reps": [10, 15], "descanso": 90, "rir": "2" },
+        {
+          "ejercicio": "sentadilla_dividida", "series": 3, "reps": [8, 12], "porLado": "pierna", "descanso": 90, "rir": "2",
+          "variantes": [{ "desdeSemana": 4, "ejercicio": "bulgara" }]
+        },
+        { "ejercicio": "extension_cuadriceps", "series": 3, "reps": [12, 20], "descanso": 60, "rir": "1" },
+        { "ejercicio": "curl_femoral", "series": 3, "reps": [10, 15], "descanso": 60, "rir": "1" },
+        { "ejercicio": "talones_una", "series": 3, "reps": [12, 20], "porLado": "pierna", "descanso": 60 },
+        { "ejercicio": "plancha_lateral", "series": 3, "tiempo": [20, 40], "porLado": "lado", "descanso": 60 }
+      ]
+    },
+    "3": {
+      "nombre": "Torso B",
+      "movilidad": false,
+      "bloques": [
+        { "ejercicio": "remo_una_mano", "series": 4, "reps": [10, 15], "porLado": "brazo", "descanso": 90, "nota": "Pausa de 1 s arriba." },
+        { "ejercicio": "remo_pecho_apoyado_60", "series": 3, "reps": [12, 15], "descanso": 75 },
+        { "ejercicio": "flexiones", "series": 3, "descanso": 90, "rir": "2", "nota": "Tantas reps como permita el RIR." },
+        {
+          "ejercicio": "press_hombro", "series": 2, "reps": [10, 15], "descanso": 90, "rir": "3", "desdeSemana": 3, "opcional": true,
+          "nota": "Opcional y solo si no hay dolor. Si no lo haces, haz otra serie de Y-T.",
+          "antes": { "ejercicio": "yt", "series": 1, "reps": [12, 15], "descanso": 60, "nota": "Serie extra de Y-T en lugar del press de hombro." },
+          "siOmite": { "ejercicio": "yt", "series": 1, "reps": [12, 15], "descanso": 60, "nota": "Hoy sin press de hombro: serie extra de Y-T." }
+        },
+        { "ejercicio": "curl_predicador", "series": 3, "reps": [10, 15], "porLado": "brazo", "descanso": 60, "rir": "1" },
+        { "ejercicio": "bird_dog", "series": 3, "reps": [6, 6], "porLado": "lado", "descanso": 60, "nota": "Pausa de 3 s en cada repetición." }
+      ]
+    },
+    "4": {
+      "nombre": "Pierna B",
+      "nota": "Barra con 4 discos.",
+      "movilidad": true,
+      "bloques": [
+        { "ejercicio": "hip_thrust", "series": 3, "reps": [12, 20], "descanso": 90 },
+        {
+          "ejercicio": "rdl", "series": 3, "reps": [10, 15], "descanso": 120, "rir": "3", "desdeSemana": 3,
+          "antes": { "ejercicio": "puente_una", "series": 3, "reps": [10, 15], "porLado": "pierna", "descanso": 90, "nota": "Semanas 1-2: puente a una pierna en lugar de peso muerto rumano." }
+        },
+        { "ejercicio": "zancada_atras", "series": 3, "reps": [10, 12], "porLado": "pierna", "descanso": 90, "nota": "2-3 series." },
+        { "ejercicio": "curl_femoral", "series": 3, "reps": [10, 15], "descanso": 60, "nota": "Bajada de 3 s." },
+        { "ejercicio": "extension_cuadriceps", "series": 2, "reps": [15, 20], "descanso": 60 },
+        { "ejercicio": "talones_dos", "series": 3, "reps": [12, 20], "descanso": 60 },
+        {
+          "ejercicio": "rueda", "series": 3, "reps": [5, 8], "descanso": 90, "rir": "3", "desdeSemana": 3,
+          "antes": { "ejercicio": "plancha_frontal", "series": 3, "tiempo": [20, 40], "descanso": 60, "nota": "Antes de la semana 3: plancha frontal." }
+        }
+      ]
+    },
+    "5": {
+      "nombre": "Cuerpo completo en pares",
+      "nota": "60 s entre ejercicios. RIR 2-3.",
+      "movilidad": true,
+      "rirDia": "2-3",
+      "bloques": [
+        { "grupo": "A", "ejercicio": "press_banca_manc", "opciones": ["press_banca_manc", "flexiones"], "series": 3, "reps": [12, 15], "descanso": 60 },
+        { "grupo": "A", "ejercicio": "remo_pecho_apoyado", "series": 3, "reps": [12, 15], "descanso": 60 },
+        { "grupo": "B", "ejercicio": "goblet", "series": 3, "reps": [12, 15], "descanso": 60 },
+        { "grupo": "B", "ejercicio": "puente_una", "series": 3, "reps": [12, 15], "porLado": "pierna", "descanso": 60 },
+        { "grupo": "C", "ejercicio": "curl_predicador", "series": 2, "reps": [12, 15], "porLado": "brazo", "descanso": 60 },
+        { "grupo": "C", "ejercicio": "triceps_acostado", "series": 2, "reps": [12, 15], "descanso": 60 },
+        { "grupo": "Core", "ejercicio": "dead_bug", "series": 2, "reps": [8, 8], "porLado": "lado", "descanso": 60 },
+        { "grupo": "Core", "ejercicio": "plancha_lateral", "series": 2, "tiempo": [20, 40], "porLado": "lado", "descanso": 60 },
+        { "tipo": "intervalos", "ejercicio": "soga", "rondas": [6, 10], "trabajo": 30, "pausa": 30, "opcional": true, "desdeSemana": 3, "nota": "Opcional: 30 s saltando, 30 s de descanso." }
+      ]
+    }
+  }
+}
