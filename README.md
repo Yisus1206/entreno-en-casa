@@ -1,12 +1,17 @@
 # Entreno en casa
 
-App personal para el celular: rutina guiada, registro de series, registro de comidas y, más adelante, progreso.
+App personal para el celular: rutina guiada, registro de series, registro de comidas y progreso.
 Funciona sin internet y guarda todo **solo en tu teléfono**.
 
 Publicada en: https://yisus1206.github.io/entreno-en-casa/
 
-**Estado: fases 1, 2 y 3 listas** (rutina, cronómetros, registro, animaciones y comidas).
-Falta: fase 4 (gráficos de progreso).
+**Estado: las 4 fases listas** (rutina, cronómetros, registro, animaciones, comidas y progreso).
+
+## Fase 4: progreso
+
+- Pestaña **Progreso**: registras el peso (ideal 3 o más veces por semana, en ayunas) y la cintura (una vez por semana, a la altura del ombligo).
+- Gráficos por semana del programa: **peso promedio**, **cintura** y, por ejercicio, **peso más alto usado** y **mejor serie** (más repeticiones con ese peso, o más segundos si es por tiempo). Toca un punto para ver su valor; "Ver tabla" muestra los números.
+- **Aviso de 4 semanas**: compara la última semana con cintura medida contra la de 4 semanas antes. La cintura "baja" si cae 0,5 cm o más; la fuerza "sube" si al menos un ejercicio mejora su mejor serie. Si ninguna de las dos mejora, avisa en rojo y sugiere bajar 100-150 kcal al día, revisar el sueño o hacer descarga.
 
 ## Fase 3: comidas
 

@@ -125,7 +125,7 @@ h3 { font-size: 1.05rem; margin: 0; }
 .nav-int { display: flex; width: 100%; max-width: 560px; }
 .nav button {
   flex: 1; min-height: 68px; background: none; border: none; color: var(--suave);
-  font-weight: 650; font-size: 0.9rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-weight: 650; font-size: 0.8rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
 }
 .nav button .ico { font-size: 1.4rem; line-height: 1; }
 .nav button.activo { color: var(--acento); }
@@ -221,6 +221,15 @@ textarea { font-family: ui-monospace, monospace; font-size: 0.85rem; min-height:
   background: var(--panel2); border: 1px solid var(--acento); padding: 12px 18px; border-radius: 14px;
   z-index: 50; font-weight: 650; max-width: 90vw; box-shadow: 0 10px 30px rgba(0,0,0,.4);
 }
+
+/* Gráficos */
+.grafico svg { width: 100%; height: auto; display: block; touch-action: manipulation; }
+.g-rejilla { stroke: var(--borde); stroke-width: 1; }
+.g-texto { fill: var(--suave); font-size: 11px; }
+.g-valor { fill: var(--texto); font-size: 13px; font-weight: 700; }
+.g-linea { fill: none; stroke: var(--acento); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.g-punto { fill: var(--acento); stroke: var(--panel); stroke-width: 2; }
+.g-guia { stroke: var(--suave); stroke-width: 1; stroke-dasharray: 3 3; }
 
 table.tabla { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
 table.tabla td, table.tabla th { padding: 6px 4px; border-bottom: 1px solid var(--borde); text-align: left; }

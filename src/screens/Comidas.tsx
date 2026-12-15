@@ -170,7 +170,7 @@ function FormManual({ fecha, cerrar }: { fecha: string; cerrar: () => void }) {
 interface ItemPlato { a: Alimento; gramos: number; texto: string }
 
 const VECES = [0.5, 1, 1.5, 2, 3];
-const dec = (n: number) => n.toLocaleString('es-PE', { maximumFractionDigits: 1 });
+const dec = (n: number) => n.toLocaleString('es', { maximumFractionDigits: 1 });
 const fmtVeces = (v: number) => (v === 0.5 ? '½' : v === 1.5 ? '1½' : String(v));
 
 function FormLista({ fecha, cerrar }: { fecha: string; cerrar: () => void }) {
