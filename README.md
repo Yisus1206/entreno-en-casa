@@ -1,7 +1,7 @@
 # Entreno en casa
 
 App personal para el celular: rutina guiada, registro de series, registro de comidas y, más adelante, progreso.
-Funciona sin internet (salvo el análisis de fotos) y guarda todo **solo en tu teléfono**.
+Funciona sin internet y guarda todo **solo en tu teléfono**.
 
 Publicada en: https://yisus1206.github.io/entreno-en-casa/
 
@@ -12,10 +12,10 @@ Falta: fase 4 (gráficos de progreso).
 
 - Pestaña **Comidas**: lista del día con las 4 comidas de la plantilla para marcar, y totales de calorías y proteína frente a la meta (2300–2500 kcal, 160 g de proteína).
 - **A mano**: escribes qué comiste, sus calorías y proteína, y si reemplaza alguna comida de la plantilla.
-- **Por foto**: tomas la foto del plato y Claude (modelo `claude-opus-5-5`) identifica los alimentos, estima porciones, calorías y proteína, y lo compara con tu plantilla. El resultado se marca como **aproximado** y puedes corregir cada número antes de guardar.
-- La foto se reduce antes de enviarse y solo se guarda una miniatura.
-- La API key de Anthropic se ingresa en **Ajustes → Fotos de comida**. Se guarda solo en el teléfono y **nunca** sale en los respaldos. La consigues en console.anthropic.com → API keys. Sin clave, todo lo demás funciona.
-- Si Claude no puede responder con el modelo principal, la petición usa automáticamente un modelo de respaldo (parámetro `fallbacks`).
+- **De la lista**: buscas alimentos en una lista guardada en la app (unos 85: proteínas, arroz/papa/pan, frutas, grasas, verduras, platos peruanos, bebidas y snacks), eliges porción y cantidad (o escribes los gramos) y armas el plato; la app suma calorías y proteína. Los que usas quedan en **Recientes**.
+- Los valores son promedios por 100 g del alimento como se come; se marcan como **aprox.**
+- Para agregar o corregir alimentos, edita [src/data/alimentos.json](src/data/alimentos.json) (`k` = kcal por 100 g, `p` = proteína por 100 g, `porciones` = [texto, gramos]).
+- Decisión: se descartó el análisis por foto con la API de Claude para no pagar una API aparte.
 
 ## Fase 2: animaciones
 

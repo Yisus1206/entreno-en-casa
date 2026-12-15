@@ -1,11 +1,10 @@
-import { useEffect, useState } from 'preact/hooks';
-import { apiKey, hoy } from '../lib/store';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { hoy } from '../lib/store';
 import { fechaLarga, hoyISO, parseISO } from '../lib/fechas';
 import {
-  agregarComida, alternarPlantilla, borrarComida, comidasDe, metas, plantilla, totales, versionComidas,
-  type AlimentoEstimado, type ComidaReg
+  agregarComida, alternarPlantilla, borrarComida, buscarAlimentos, calcular, categorias, comidasDe, marcarReciente, metas,
+  plantilla, recientes, totales, versionComidas, type Alimento, type ComidaReg
 } from '../lib/comidas';
-import { analizarFoto, ErrorFoto, prepararFoto, type Estimacion } from '../lib/foto';
 import { confirmar, toast } from '../components/comunes';
 
 function moverDia(iso: string, n: number) {
@@ -30,9 +29,9 @@ function NumeroCampo({ valor, onCambio, unidad }: { valor: number; onCambio: (n:
   );
 }
 
-type Modo = null | 'manual' | 'foto';
+type Modo = null | 'manual' | 'lista';
 
-export function Comidas({ irAjustes }: { irAjustes: () => void }) {
+export function Comidas() {
   const [fecha, setFecha] = useState(hoy.value);
   const [regs, setRegs] = useState<ComidaReg[]>([]);
   const [modo, setModo] = useState<Modo>(null);
@@ -97,21 +96,12 @@ export function Comidas({ irAjustes }: { irAjustes: () => void }) {
 
       {modo === null && (
         <div class="fila">
-          <button class="btn grande crece" onClick={() => setModo('foto')}>📷 Por foto</button>
+          <button class="btn grande primario crece" onClick={() => setModo('lista')}>🔎 De la lista</button>
           <button class="btn grande crece" onClick={() => setModo('manual')}>✏ A mano</button>
         </div>
       )}
       {modo === 'manual' && <FormManual fecha={fecha} cerrar={() => setModo(null)} />}
-      {modo === 'foto' && (apiKey.value
-        ? <FormFoto fecha={fecha} clave={apiKey.value} cerrar={() => setModo(null)} />
-        : (
-          <div class="tarjeta amarilla">
-            <b>Falta tu API key</b>
-            <div class="chico">Para analizar fotos necesitas una clave de la API de Anthropic. Se guarda solo en este teléfono. Mientras tanto puedes registrar a mano.</div>
-            <button class="btn primario" onClick={irAjustes}>Ir a Ajustes</button>
-            <button class="btn" onClick={() => setModo(null)}>Cancelar</button>
-          </div>
-        ))}
+      {modo === 'lista' && <FormLista fecha={fecha} cerrar={() => setModo(null)} />}
     </div>
   );
 }
@@ -121,7 +111,6 @@ function TarjetaRegistro({ r }: { r: ComidaReg }) {
   return (
     <div class="tarjeta" style="gap:6px">
       <div class="fila">
-        {r.miniatura && <img src={r.miniatura} alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px" />}
         <div class="crece">
           <b>{r.nombre}</b>
           <div class="chico suave">{r.hora}{nombrePlantilla ? ` · en lugar de: ${nombrePlantilla}` : ''}</div>
@@ -178,100 +167,130 @@ function FormManual({ fecha, cerrar }: { fecha: string; cerrar: () => void }) {
   );
 }
 
-function FormFoto({ fecha, clave, cerrar }: { fecha: string; clave: string; cerrar: () => void }) {
-  const [foto, setFoto] = useState<{ base64: string; miniatura: string; vista: string } | null>(null);
-  const [nota, setNota] = useState('');
-  const [cargando, setCargando] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [est, setEst] = useState<Estimacion | null>(null);
-  const [alimentos, setAlimentos] = useState<AlimentoEstimado[]>([]);
+interface ItemPlato { a: Alimento; gramos: number; texto: string }
+
+const VECES = [0.5, 1, 1.5, 2, 3];
+const dec = (n: number) => n.toLocaleString('es-PE', { maximumFractionDigits: 1 });
+const fmtVeces = (v: number) => (v === 0.5 ? '½' : v === 1.5 ? '1½' : String(v));
+
+function FormLista({ fecha, cerrar }: { fecha: string; cerrar: () => void }) {
+  const rec = recientes();
+  const [texto, setTexto] = useState('');
+  const [cat, setCat] = useState<string | null>(rec.length ? 'recientes' : null);
+  const [elegido, setElegido] = useState<Alimento | null>(null);
+  const [porcion, setPorcion] = useState(0);
+  const [veces, setVeces] = useState(1);
+  const [gramosLibres, setGramosLibres] = useState<number | null>(null);
+  const [plato, setPlato] = useState<ItemPlato[]>([]);
   const [nombre, setNombre] = useState('');
   const [reemplaza, setReemplaza] = useState('');
 
-  const elegir = () => {
-    const i = document.createElement('input');
-    i.type = 'file';
-    i.accept = 'image/*';
-    i.onchange = async () => {
-      const f = i.files?.[0];
-      if (!f) return;
-      try { setFoto(await prepararFoto(f)); setEst(null); setError(null); }
-      catch { setError('No se pudo abrir la foto.'); }
-    };
-    i.click();
+  const resultados = cat === 'recientes' && !texto.trim() ? rec : buscarAlimentos(texto, cat === 'recientes' ? null : cat);
+
+  const elegir = (a: Alimento) => { setElegido(a); setPorcion(0); setVeces(1); setGramosLibres(null); };
+  const gramosElegidos = elegido ? (gramosLibres ?? elegido.porciones[porcion][1] * veces) : 0;
+  const textoElegido = elegido
+    ? (gramosLibres != null ? `${gramosLibres} g` : `${veces === 1 ? '' : fmtVeces(veces) + ' × '}${elegido.porciones[porcion][0]}`)
+    : '';
+
+  const agregar = () => {
+    if (!elegido || gramosElegidos <= 0) return;
+    setPlato([...plato, { a: elegido, gramos: gramosElegidos, texto: textoElegido }]);
+    setElegido(null); setTexto('');
   };
 
-  const analizar = async () => {
-    if (!foto) return;
-    if (!navigator.onLine) { setError('Sin conexión a internet. El análisis de fotos necesita internet.'); return; }
-    setCargando(true); setError(null);
-    try {
-      const r = await analizarFoto(clave, foto.base64, nota);
-      setEst(r);
-      setAlimentos(r.alimentos);
-      setNombre(r.alimentos.slice(0, 3).map(a => a.nombre).join(', ') || 'Comida');
-      setReemplaza(r.encajaCon !== 'ninguna' ? r.encajaCon : '');
-    } catch (e) {
-      setError(e instanceof ErrorFoto ? e.message : 'No se pudo analizar la foto.');
-    } finally { setCargando(false); }
-  };
-
-  const cambiar = (i: number, campo: 'kcal' | 'proteina', n: number) =>
-    setAlimentos(alimentos.map((a, j) => j === i ? { ...a, [campo]: n } : a));
-  const quitar = (i: number) => setAlimentos(alimentos.filter((_, j) => j !== i));
-  const sum = alimentos.reduce((s, a) => ({ kcal: s.kcal + a.kcal, proteina: s.proteina + a.proteina }), { kcal: 0, proteina: 0 });
+  const items = plato.map(i => ({ ...i, ...calcular(i.a, i.gramos) }));
+  const sum = items.reduce((s, i) => ({ kcal: s.kcal + i.kcal, proteina: s.proteina + i.proteina }), { kcal: 0, proteina: 0 });
 
   const guardarla = async () => {
-    if (!est || !foto) return;
+    if (!items.length) return;
     await agregarComida({
-      fecha, tipo: 'foto', aproximado: true, nombre: nombre.trim() || 'Comida', kcal: sum.kcal, proteina: sum.proteina,
-      alimentos, plantillaId: reemplaza || undefined, nota: est.comentario, miniatura: foto.miniatura
+      fecha, tipo: 'lista', aproximado: true,
+      nombre: nombre.trim() || items.slice(0, 3).map(i => i.a.nombre.split(' (')[0]).join(', '),
+      kcal: sum.kcal, proteina: Math.round(sum.proteina),
+      alimentos: items.map(i => ({ nombre: i.a.nombre, cantidad: i.texto, kcal: i.kcal, proteina: i.proteina })),
+      plantillaId: reemplaza || undefined
     });
+    marcarReciente(plato.map(i => i.a.id));
     toast('Comida registrada.');
     cerrar();
   };
 
+  const caja = useRef<HTMLDivElement>(null);
+  useEffect(() => { caja.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, [elegido]);
+
   return (
-    <div class="tarjeta">
-      <h2>Registrar por foto</h2>
-      {!foto && <div class="chico suave">Toma la foto desde arriba, con todo el plato a la vista.</div>}
-      {foto && <img src={foto.vista} alt="Foto del plato" style="width:100%;border-radius:12px;max-height:300px;object-fit:cover" />}
-      <button class={`btn ${foto ? '' : 'primario grande'}`} onClick={elegir} disabled={cargando}>{foto ? '📷 Cambiar foto' : '📷 Tomar o elegir foto'}</button>
+    <div class="tarjeta" ref={caja} style="scroll-margin-top:12px">
+      <h2>Armar comida</h2>
 
-      {foto && !est && (
-        <>
-          <label class="campo-tit">Nota opcional</label>
-          <input type="text" placeholder="Ej: arroz con 1 cdta de aceite, pollo a la plancha" value={nota} onInput={e => setNota((e.target as HTMLInputElement).value)} />
-          <button class="btn primario grande" onClick={analizar} disabled={cargando}>{cargando ? 'Analizando… (unos segundos)' : '🔍 Analizar con Claude'}</button>
-        </>
-      )}
-
-      {error && <div class="tarjeta roja chico">{error}</div>}
-
-      {est && (
-        <>
-          <div class="tarjeta amarilla chico">
-            <b>Estimación aproximada</b> (confianza {est.confianza}). Revisa y corrige los números si hace falta.
-          </div>
-          {alimentos.map((a, i) => (
-            <div key={i} class="col" style="gap:4px;border-bottom:1px solid var(--borde);padding-bottom:8px">
-              <div class="fila entre"><span><b>{a.nombre}</b> <span class="chico suave">{a.cantidad}</span></span>
-                <button class="btn chico" aria-label={`Quitar ${a.nombre}`} onClick={() => quitar(i)}>✕</button></div>
-              <div class="fila">
-                <NumeroCampo valor={a.kcal} onCambio={n => cambiar(i, 'kcal', n)} unidad="kcal" />
-                <NumeroCampo valor={a.proteina} onCambio={n => cambiar(i, 'proteina', n)} unidad="g prot." />
-              </div>
+      {items.length > 0 && (
+        <div class="col" style="gap:6px">
+          <span class="campo-tit">Tu plato</span>
+          {items.map((i, n) => (
+            <div key={n} class="fila entre" style="border-bottom:1px solid var(--borde);padding-bottom:6px">
+              <div class="crece"><b>{i.a.nombre}</b><div class="chico suave">{i.texto} · {i.kcal} kcal · {dec(i.proteina)} g prot.</div></div>
+              <button class="btn chico" aria-label={`Quitar ${i.a.nombre}`} onClick={() => setPlato(plato.filter((_, j) => j !== n))}>✕</button>
             </div>
           ))}
           <div><b>Total ≈ {Math.round(sum.kcal)} kcal · {Math.round(sum.proteina)} g proteína</b></div>
-          {est.comentario && <div class="chico suave">{est.comentario}</div>}
-          <label class="campo-tit">Nombre</label>
-          <input type="text" value={nombre} onInput={e => setNombre((e.target as HTMLInputElement).value)} />
-          <SelectorReemplazo valor={reemplaza} onCambio={setReemplaza} />
-          <button class="btn primario grande" onClick={guardarla}>Guardar</button>
+        </div>
+      )}
+
+      {elegido ? (
+        <div class="tarjeta verde" style="gap:8px">
+          <b>{elegido.nombre}</b>
+          <span class="campo-tit">Porción</span>
+          <div class="fila envolver">
+            {elegido.porciones.map(([t], n) => (
+              <button key={t} class={`chip ${gramosLibres == null && porcion === n ? 'activo' : ''}`} onClick={() => { setPorcion(n); setGramosLibres(null); }}>{t}</button>
+            ))}
+          </div>
+          <span class="campo-tit">¿Cuántas?</span>
+          <div class="fila envolver">
+            {VECES.map(v => (
+              <button key={v} class={`chip ${gramosLibres == null && veces === v ? 'activo' : ''}`} onClick={() => { setVeces(v); setGramosLibres(null); }}>{fmtVeces(v)}</button>
+            ))}
+          </div>
+          <label class="campo-tit">O escribe los gramos</label>
+          <input type="number" inputMode="numeric" placeholder="Ej: 180" value={gramosLibres ?? ''}
+            onInput={e => { const n = parseFloat((e.target as HTMLInputElement).value); setGramosLibres(isNaN(n) ? null : n); }} />
+          <div><b>{textoElegido}: {calcular(elegido, gramosElegidos).kcal} kcal · {dec(calcular(elegido, gramosElegidos).proteina)} g proteína</b></div>
+          <button class="btn primario grande" disabled={gramosElegidos <= 0} onClick={agregar}>+ Agregar al plato</button>
+          <button class="btn" onClick={() => setElegido(null)}>Elegir otro</button>
+        </div>
+      ) : (
+        <>
+          <input type="text" placeholder="Buscar: pollo, arroz, palta…" value={texto} onInput={e => setTexto((e.target as HTMLInputElement).value)} />
+          <div class="fila deslizar" style="gap:6px">
+            {rec.length > 0 && <button class={`chip ${cat === 'recientes' ? 'activo' : ''}`} onClick={() => setCat('recientes')}>Recientes</button>}
+            <button class={`chip ${cat === null ? 'activo' : ''}`} onClick={() => setCat(null)}>Todos</button>
+            {categorias.map(c => (
+              <button key={c.id} class={`chip ${cat === c.id ? 'activo' : ''}`} onClick={() => setCat(c.id)}>{c.nombre}</button>
+            ))}
+          </div>
+          <div class="col" style="gap:6px;max-height:360px;overflow-y:auto">
+            {resultados.length === 0 && <div class="chico suave">No está en la lista. Usa "A mano" para escribirlo.</div>}
+            {resultados.map(a => (
+              <button key={a.id} class="check" onClick={() => elegir(a)}>
+                <span class="txt crece" style="text-align:left"><b>{a.nombre}</b><br />
+                  <span class="chico suave">{a.porciones[0][0]}: {calcular(a, a.porciones[0][1]).kcal} kcal · {dec(calcular(a, a.porciones[0][1]).proteina)} g prot.</span></span>
+                <span class="suave">›</span>
+              </button>
+            ))}
+          </div>
         </>
       )}
-      <button class="btn" onClick={cerrar} disabled={cargando}>Cancelar</button>
+
+      {items.length > 0 && !elegido && (
+        <>
+          <label class="campo-tit">Nombre (opcional)</label>
+          <input type="text" placeholder="Se arma solo con los alimentos" value={nombre} onInput={e => setNombre((e.target as HTMLInputElement).value)} />
+          <SelectorReemplazo valor={reemplaza} onCambio={setReemplaza} />
+          <button class="btn primario grande" onClick={guardarla}>Guardar comida</button>
+        </>
+      )}
+      <div class="chico suave">Valores promedio: son una buena guía, no una medida exacta.</div>
+      <button class="btn" onClick={cerrar}>Cancelar</button>
     </div>
   );
 }

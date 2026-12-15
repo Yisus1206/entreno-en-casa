@@ -37,6 +37,8 @@ h3 { font-size: 1.05rem; margin: 0; }
 .fila { display: flex; gap: 10px; align-items: center; }
 .fila.entre { justify-content: space-between; }
 .fila.envolver { flex-wrap: wrap; }
+.fila.deslizar { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; scrollbar-width: none; }
+.fila.deslizar .chip { white-space: nowrap; flex: none; }
 .col { display: flex; flex-direction: column; gap: 10px; }
 .crece { flex: 1; }
 

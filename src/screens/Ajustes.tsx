@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { ajustes, apiKey, descargas, equipo, guardar, rutinaOriginal, rutinaPersonal, semanaActual } from '../lib/store';
+import { ajustes, descargas, equipo, guardar, rutinaOriginal, rutinaPersonal, semanaActual } from '../lib/store';
 import { descargarRespaldo, importarTodo } from '../lib/respaldo';
 import { recargarSesion } from '../lib/sesionActiva';
 import { avisoFin, wakeSoportado } from '../lib/aviso';
@@ -105,8 +105,6 @@ export function Ajustes({ verGaleria }: { verGaleria: () => void }) {
         <div class="chico suave">Pantalla encendida durante la sesión: {wakeSoportado() ? 'disponible' : 'no disponible en este navegador'}.</div>
       </div>
 
-      <ClaveApi />
-
       <div class="tarjeta">
         <h2>Mis datos</h2>
         <div class="chico suave">Todo se guarda solo en este teléfono. Haz un respaldo de vez en cuando.</div>
@@ -129,43 +127,3 @@ export function Ajustes({ verGaleria }: { verGaleria: () => void }) {
   );
 }
 
-function ClaveApi() {
-  const actual = apiKey.value;
-  const [texto, setTexto] = useState('');
-  const [ver, setVer] = useState(false);
-  const guardarla = () => {
-    const k = texto.trim();
-    if (!k.startsWith('sk-ant-')) { toast('Esa clave no parece de Anthropic (empieza con "sk-ant-").', 4000); return; }
-    void guardar('apiKey', k);
-    setTexto('');
-    toast('API key guardada en este teléfono.');
-  };
-  return (
-    <div class="tarjeta">
-      <h2>Fotos de comida</h2>
-      <div class="chico suave">
-        Para analizar fotos se usa Claude con tu propia API key de Anthropic (cada análisis cuesta unos pocos centavos de dólar).
-        La clave se guarda solo en este teléfono y nunca entra en los respaldos. Sin clave, puedes registrar comidas a mano.
-      </div>
-      {actual ? (
-        <>
-          <div class="fila entre">
-            <span class="etiqueta verde">Clave guardada</span>
-            <span class="chico suave">{ver ? actual : `${actual.slice(0, 10)}…${actual.slice(-4)}`}</span>
-          </div>
-          <button class="btn chico" onClick={() => setVer(!ver)}>{ver ? 'Ocultar' : 'Mostrar'}</button>
-          <button class="btn peligro" onClick={async () => {
-            if (await confirmar('¿Borrar la API key de este teléfono?', 'Sí, borrar')) { void guardar('apiKey', null); toast('Clave borrada.'); }
-          }}>Borrar clave</button>
-        </>
-      ) : (
-        <>
-          <label class="campo-tit">API key</label>
-          <input type="password" autoComplete="off" placeholder="sk-ant-…" value={texto} onInput={e => setTexto((e.target as HTMLInputElement).value)} />
-          <button class="btn primario" disabled={!texto.trim()} onClick={guardarla}>Guardar clave</button>
-          <div class="chico suave">La consigues en console.anthropic.com → API keys.</div>
-        </>
-      )}
-    </div>
-  );
-}

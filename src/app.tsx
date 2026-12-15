@@ -43,7 +43,7 @@ export function App() {
   return (
     <div class="app">
       {vista === 'hoy' && <Hoy abrirSesion={() => setVista('sesion')} />}
-      {vista === 'comidas' && <Comidas irAjustes={() => setVista('ajustes')} />}
+      {vista === 'comidas' && <Comidas />}
       {vista === 'historial' && <Historial />}
       {vista === 'ajustes' && <Ajustes verGaleria={() => setVista('galeria')} />}
       {vista === 'galeria' && <Galeria volver={() => setVista('ajustes')} />}

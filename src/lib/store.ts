@@ -15,8 +15,6 @@ export const descargas = signal<number[]>([]);
 export const bloqueosDolor = signal<Record<string, string[]>>({});
 /** ejercicio -> índice de palanca de progresión en uso */
 export const palancas = signal<Record<string, number>>({});
-/** Clave de la API de Anthropic. Solo vive en este teléfono: nunca se exporta. */
-export const apiKey = signal<string | null>(null);
 export const cargado = signal(false);
 /** Fecha usada como "hoy" (se refresca al volver a la app). */
 export const hoy = signal(hoyISO());
@@ -36,7 +34,7 @@ export const equipo = computed<Equipo>(() => {
 
 export const semanaActual = computed(() => semanaPrograma(ajustes.value.fechaInicio, hoy.value));
 
-const CLAVES = { ajustes, rutinaPersonal, descargas, bloqueosDolor, palancas, apiKey } as const;
+const CLAVES = { ajustes, rutinaPersonal, descargas, bloqueosDolor, palancas } as const;
 type Clave = keyof typeof CLAVES;
 
 export async function cargarStore() {
