@@ -1,10 +1,21 @@
 # Entreno en casa
 
-App personal para el celular: rutina guiada, registro de series y, más adelante, registro de comidas y progreso.
-Funciona sin internet y guarda todo **solo en tu teléfono**.
+App personal para el celular: rutina guiada, registro de series, registro de comidas y, más adelante, progreso.
+Funciona sin internet (salvo el análisis de fotos) y guarda todo **solo en tu teléfono**.
 
-**Estado: fases 1 y 2 listas** (rutina, cronómetros, registro y animaciones).
-Faltan: fase 3 (comidas con foto) y fase 4 (gráficos de progreso).
+Publicada en: https://yisus1206.github.io/entreno-en-casa/
+
+**Estado: fases 1, 2 y 3 listas** (rutina, cronómetros, registro, animaciones y comidas).
+Falta: fase 4 (gráficos de progreso).
+
+## Fase 3: comidas
+
+- Pestaña **Comidas**: lista del día con las 4 comidas de la plantilla para marcar, y totales de calorías y proteína frente a la meta (2300–2500 kcal, 160 g de proteína).
+- **A mano**: escribes qué comiste, sus calorías y proteína, y si reemplaza alguna comida de la plantilla.
+- **Por foto**: tomas la foto del plato y Claude (modelo `claude-opus-5-5`) identifica los alimentos, estima porciones, calorías y proteína, y lo compara con tu plantilla. El resultado se marca como **aproximado** y puedes corregir cada número antes de guardar.
+- La foto se reduce antes de enviarse y solo se guarda una miniatura.
+- La API key de Anthropic se ingresa en **Ajustes → Fotos de comida**. Se guarda solo en el teléfono y **nunca** sale en los respaldos. La consigues en console.anthropic.com → API keys. Sin clave, todo lo demás funciona.
+- Si Claude no puede responder con el modelo principal, la petición usa automáticamente un modelo de respaldo (parámetro `fallbacks`).
 
 ## Fase 2: animaciones
 
@@ -147,7 +158,7 @@ Cuando publiques una versión nueva, la app se actualiza sola la próxima vez qu
 ## 5. Editar la rutina y las comidas
 
 - Rutina: [src/data/rutina.json](src/data/rutina.json)
-- Plantilla de comidas: [src/data/comidas.json](src/data/comidas.json) (se usará en la fase 3)
+- Plantilla de comidas: [src/data/comidas.json](src/data/comidas.json) (metas diarias y las 4 comidas)
 
 Hay dos formas de cambiar la rutina:
 

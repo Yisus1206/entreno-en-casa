@@ -7,9 +7,10 @@ import { Sesion } from './screens/Sesion';
 import { Historial } from './screens/Historial';
 import { Ajustes } from './screens/Ajustes';
 import { Galeria } from './screens/Galeria';
+import { Comidas } from './screens/Comidas';
 import { Confirmacion, Toast } from './components/comunes';
 
-type Vista = 'hoy' | 'historial' | 'ajustes' | 'sesion' | 'galeria';
+type Vista = 'hoy' | 'comidas' | 'historial' | 'ajustes' | 'sesion' | 'galeria';
 
 export function App() {
   const [vista, setVista] = useState<Vista>('hoy');
@@ -34,6 +35,7 @@ export function App() {
 
   const tabs: { id: Vista; ico: string; txt: string }[] = [
     { id: 'hoy', ico: '🏋', txt: 'Hoy' },
+    { id: 'comidas', ico: '🍽', txt: 'Comidas' },
     { id: 'historial', ico: '📋', txt: 'Historial' },
     { id: 'ajustes', ico: '⚙', txt: 'Ajustes' }
   ];
@@ -41,6 +43,7 @@ export function App() {
   return (
     <div class="app">
       {vista === 'hoy' && <Hoy abrirSesion={() => setVista('sesion')} />}
+      {vista === 'comidas' && <Comidas irAjustes={() => setVista('ajustes')} />}
       {vista === 'historial' && <Historial />}
       {vista === 'ajustes' && <Ajustes verGaleria={() => setVista('galeria')} />}
       {vista === 'galeria' && <Galeria volver={() => setVista('ajustes')} />}
