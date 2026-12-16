@@ -15,11 +15,11 @@ Publicada en: https://yisus1206.github.io/entreno-en-casa/
 
 ## Fase 3: comidas
 
-- Pestaña **Comidas**: lista del día con las 4 comidas de la plantilla para marcar, y totales de calorías y proteína frente a la meta (2300–2500 kcal, 160 g de proteína).
-- **A mano**: escribes qué comiste, sus calorías y proteína, y si reemplaza alguna comida de la plantilla.
-- **De la lista**: buscas alimentos en una lista guardada en la app (unos 85: proteínas, arroz/papa/pan, frutas, grasas, verduras, platos peruanos, bebidas y snacks), eliges porción y cantidad (o escribes los gramos) y armas el plato; la app suma calorías y proteína. Los que usas quedan en **Recientes**.
-- Los valores son promedios por 100 g del alimento como se come; se marcan como **aprox.**
-- Para agregar o corregir alimentos, edita [src/data/alimentos.json](src/data/alimentos.json) (`k` = kcal por 100 g, `p` = proteína por 100 g, `porciones` = [texto, gramos]).
+- Pestaña **Comidas**: el día dividido en desayuno, almuerzo, post entreno, cena y otros, con totales frente a la meta (2300–2500 kcal, 160 g de proteína). Puedes ir a cualquier día anterior para registrar, editar o borrar.
+- **Registrar**: eliges el día, la comida y agregas cada alimento con su número y unidad (`Avena cocida - 1 bowl`, `Huevo sancochado - 3 unidades`). La app pone la unidad más común, reconoce el alimento y calcula calorías y proteína aproximadas; con **corregir** pones tus propios valores y los recuerda.
+- **Tus recetas**: aparecen solas cuando registras una comida parecida en 2 días distintos. Al usar una puedes cambiar sus ingredientes antes de guardar.
+- 1 bowl se cuenta como 2 tazas.
+- Para agregar o corregir alimentos, edita [src/data/alimentos.json](src/data/alimentos.json) (`alias` = otras formas de escribirlo, `k` = kcal por 100 g, `p` = proteína por 100 g, `porciones` = [texto, gramos]).
 - Decisión: se descartó el análisis por foto con la API de Claude para no pagar una API aparte.
 
 ## Fase 2: animaciones
@@ -163,7 +163,7 @@ Cuando publiques una versión nueva, la app se actualiza sola la próxima vez qu
 ## 5. Editar la rutina y las comidas
 
 - Rutina: [src/data/rutina.json](src/data/rutina.json)
-- Plantilla de comidas: [src/data/comidas.json](src/data/comidas.json) (metas diarias y las 4 comidas)
+- Comidas: [src/data/comidas.json](src/data/comidas.json) (metas diarias, momentos del día y alimentos que sueles tener)
 
 Hay dos formas de cambiar la rutina:
 
@@ -206,7 +206,7 @@ Cada ejercicio tiene `articulacion` (para la banda), `carga` (`par`, `una`, `bar
 ```
 src/
   data/rutina.json      rutina, reglas y ejercicios
-  data/comidas.json     plantilla de comidas
+  data/comidas.json     metas y alimentos habituales
   data/animaciones.json poses clave de cada animación
   lib/esqueleto.ts      motor de animación (esqueleto, cinemática inversa, interpolación)
   components/Figura.tsx dibuja la figura y el equipo en SVG

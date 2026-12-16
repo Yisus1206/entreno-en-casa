@@ -237,3 +237,19 @@ table.tabla th { color: var(--suave); font-weight: 650; }
 
 details > summary { cursor: pointer; list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
+
+/* Comidas */
+.dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.dias .chip { min-width: 0; padding: 6px 0; display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.dias small { font-size: 0.75rem; opacity: 0.75; }
+.dias .punto { width: 6px; height: 6px; border-radius: 50%; margin-top: 3px; }
+.dias .punto.si { background: currentColor; }
+.renglon { display: flex; flex-direction: column; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--borde); }
+.renglon input[type="text"] { padding: 10px 8px; font-size: 1rem; }
+.quitar { flex: none; width: 36px; min-height: 48px; background: none; border: none; color: var(--suave); cursor: pointer; }
+.estimado {
+  display: flex; justify-content: space-between; gap: 10px; min-height: 32px; padding: 2px 4px;
+  background: none; border: none; color: var(--suave); font-size: 0.88rem; text-align: left; cursor: pointer;
+}
+.estimado span:last-child { text-decoration: underline; flex: none; }
+.tarjeta.comida { text-align: left; cursor: pointer; width: 100%; }
